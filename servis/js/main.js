@@ -1,5 +1,12 @@
 ﻿(() => {
     'use strict';
+    const mobileActions = document.querySelector('.mobile-actions');
+    const showcase = document.querySelector('.showcase');
+    if (mobileActions && showcase && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            mobileActions.hidden = entry.isIntersecting;
+        }, { rootMargin: '-40px 0px 0px' }).observe(showcase);
+    }
     const suggestions = {
         check: { title: 'Начните с компьютерной диагностики', text: 'Индикатор сообщает об ошибке, но не определяет её причину. Считывание кодов и проверка параметров помогут выбрать следующий шаг.', target: '#diagnostics' },
         start: { title: 'Обсудите проблему с автоэлектриком', text: 'Расскажите, крутит ли стартер, загораются ли индикаторы и когда появилась проблема. Это поможет мастеру определить, с чего начать проверку.', target: '#electrics' },
